@@ -19,8 +19,8 @@ export function renderModel(root, ctx) {
     .slice(0, 10)
     .map((p) => {
       const idx = champions.findIndex((c) => c.name === p.champion);
-      const share = pct(ctx.data.games.filter((g) => g.x.includes(idx) || g.y.includes(idx)).length / ctx.data.games.length, 1);
-      return `<li>${champIcon(champions[idx], ctx.cdn, 28)}<span class="mini-name">${esc(p.champion)}</span><span class="mini-val">${p.weight >= 0 ? '+' : '−'}${Math.abs(p.weight).toFixed(3)}<small>${share} presence</small></span></li>`;
+      const picks = ctx.data.games.reduce((n, g) => n + g.x.filter((c) => c === idx).length + g.y.filter((c) => c === idx).length, 0);
+      return `<li>${champIcon(champions[idx], ctx.cdn, 28)}<span class="mini-name">${esc(p.champion)}</span><span class="mini-val">${p.weight >= 0 ? '+' : '−'}${Math.abs(p.weight).toFixed(3)}<small>${picks} picks</small></span></li>`;
     })
     .join('');
   const bottomPicks = model.bottomPicks
@@ -92,7 +92,7 @@ export function renderModel(root, ctx) {
 
       <section class="panel">
         <header class="panel-head"><div><p class="kicker">VALIDATION</p><h2>Held-out future games</h2></div></header>
-        <p class="muted">Train: ${esc(th.trainRange[0])} → ${esc(th.trainRange[1])} (${th.trainGames.toLocaleString()} games). Test: ${esc(th.testRange[0])} → ${esc(th.testRange[1])} (${th.testGames} games, ${esc(String(model.lambda))} = λ).</p>
+        <p class="muted">Train: ${esc(th.trainRange[0])} → ${esc(th.trainRange[1])} (${th.trainGames.toLocaleString()} games). Test: ${esc(th.testRange[0])} → ${esc(th.testRange[1])} (${th.testGames} games) with the chosen λ = ${esc(String(model.lambda))}.</p>
         <table class="metric-table">
           <thead><tr><th>Metric</th><th class="num">Model</th><th class="num">Baseline</th></tr></thead>
           <tbody>
@@ -133,10 +133,11 @@ export function renderModel(root, ctx) {
 
     <section class="panel">
       <header class="panel-head"><div><p class="kicker">REPRODUCE</p><h2>From raw API to this page</h2></div></header>
-      <pre class="code-block"><code>python3 scripts/fetch_leaguepedia.py   # Leaguepedia Cargo API → raw JSONL (rate-limit friendly)
-python3 scripts/build_dataset.py       # filter tier-1 → src/data/games.json, champions.json, meta.json
+      <pre class="code-block"><code>python3 scripts/fetch_leaguepedia.py   # Leaguepedia Cargo API → data/raw/lol_raw.jsonl
+python3 scripts/fetch_assets.py        # Data Dragon + Meraki champion metadata → data/raw/
+python3 scripts/build_dataset.py       # filter tier-1 → src/data/{games,champions,teams,tournaments,meta}.json
 python3 scripts/train_model.py         # L2 logistic regression → src/data/model.json
-node --test tests/*.test.mjs           # 25 unit + data integrity tests</code></pre>
+node --test tests/*.test.mjs           # 30 tests: rules, analysis, model, data integrity, UI smoke</code></pre>
       <p class="panel-foot">Full write-up: <a href="docs/METHODOLOGY.md" target="_blank" rel="noopener">docs/METHODOLOGY.md</a> · Dataset card: <a href="docs/DATASET_CARD.md" target="_blank" rel="noopener">docs/DATASET_CARD.md</a> · Tooling: <a href="docs/TOOLING.md" target="_blank" rel="noopener">docs/TOOLING.md</a></p>
     </section>
 
