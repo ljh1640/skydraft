@@ -1,0 +1,87 @@
+{
+  "title": "SkyDraft dataset",
+  "source": "Leaguepedia (lol.fandom.com) ScoreboardGames table via the Cargo API",
+  "sourceUrl": "https://lol.fandom.com/wiki/Special:CargoTables/ScoreboardGames",
+  "fetchedAt": "2026-12-19",
+  "seasons": [
+    2025,
+    2026
+  ],
+  "dateRange": [
+    "2025-01-12",
+    "2026-11-14"
+  ],
+  "games": 4936,
+  "series": 1959,
+  "multiGameSeries": 1671,
+  "tournaments": 73,
+  "teams": 78,
+  "championsInData": 164,
+  "patches": [
+    "25.04",
+    "25.05",
+    "25.06",
+    "25.07",
+    "25.08",
+    "25.09",
+    "25.10",
+    "25.11",
+    "25.13",
+    "25.14",
+    "25.15",
+    "25.16",
+    "25.17",
+    "25.18",
+    "25.20",
+    "25.S1.1",
+    "25.S1.2",
+    "25.S1.3",
+    "26.01",
+    "26.02",
+    "26.03",
+    "26.04",
+    "26.05",
+    "26.06",
+    "26.07",
+    "26.08",
+    "26.09",
+    "26.10",
+    "26.11",
+    "26.13",
+    "26.14",
+    "26.15",
+    "26.16",
+    "26.17",
+    "26.20"
+  ],
+  "blueSideWinRate": 0.5387,
+  "fearlessCheck": {
+    "totalPicks": 49360,
+    "repeatAnyTeam": 0,
+    "repeatSameTeam": 0,
+    "note": "0 repeats = every 2025-2026 tier-1 series in the dataset followed global Fearless Draft (a champion picked in an earlier game of the series cannot be picked again by either team)."
+  },
+  "filter": {
+    "includedLeagues": [
+      "LCK",
+      "LPL",
+      "LEC",
+      "LCS",
+      "LTA",
+      "LCP",
+      "International (Worlds, MSI, First Stand, EWC)"
+    ],
+    "excluded": [
+      "LCK CL",
+      "LCK AS",
+      "LPLOL",
+      "Qualifier",
+      "Qualifying",
+      "Promotion",
+      "Wildcard",
+      "OPQ",
+      "Fan Clash"
+    ]
+  },
+  "imageCdn": "https://ddragon.leagueoflegends.com/cdn/16.24.1"
+}

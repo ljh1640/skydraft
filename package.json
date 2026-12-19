@@ -1,0 +1,13 @@
+{
+  "name": "skydraft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SkyDraft — Fearless Draft war room for League of Legends coaches (Cloud9 x JetBrains hackathon, Category 2).",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080",
+    "data": "python3 scripts/build_dataset.py && python3 scripts/train_model.py"
+  },
+  "license": "MIT"
+}
