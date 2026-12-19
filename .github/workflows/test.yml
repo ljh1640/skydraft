@@ -1,0 +1,21 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run SkyDraft test suite (rules, analysis, model, data integrity, UI smoke)
+        run: node --test tests/*.test.mjs
+      - name: Check that the browser modules parse
+        run: |
+          for f in src/core/*.js src/ui/*.js src/app.js; do node --check "$f"; done
