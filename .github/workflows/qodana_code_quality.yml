@@ -13,14 +13,21 @@ jobs:
       contents: write
       pull-requests: write
       checks: write
+    env:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+      - name: Check for Qodana Cloud token
+        id: token
+        run: echo "present=${QODANA_TOKEN:+true}" >> "$GITHUB_OUTPUT"
       - name: 'Qodana Scan (JetBrains)'
+        if: steps.token.outputs.present == 'true'
         uses: JetBrains/qodana-action@v2026.3
         with:
-          args: --linter,jetbrains/qodana-js:2026.3
-        env:
-          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+          args: --linter jetbrains/qodana-js:2026.3
+      - name: Qodana not configured
+        if: steps.token.outputs.present != 'true'
+        run: echo "QODANA_TOKEN secret is not set — JetBrains Qodana scan skipped. Add the Qodana Cloud project token to enable it."
