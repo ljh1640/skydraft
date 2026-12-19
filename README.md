@@ -24,11 +24,15 @@
 
 ### Scout view
 
-![Scout view](docs/screenshots/scout.png)
+![Scout view — insight cards](docs/screenshots/scout.png)
+
+![Scout view — pick/ban boards and Fearless shift](docs/screenshots/scout-boards.png)
 
 ### Draft Room
 
-![Draft Room](docs/screenshots/draft.png)
+![Draft Room — board, timeline and live win probability](docs/screenshots/draft.png)
+
+![Draft Room — advisor and champion picker with Fearless locks](docs/screenshots/draft-picker.png)
 
 ### Model & Data
 
